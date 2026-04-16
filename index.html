@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCA FA 复习知识地图 — Ch.6-15 报表项目归类</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --surface: #ffffff;
+            --surface2: #f7f8fa;
+            --border: #e2e5ea;
+            --text: #1a1d27;
+            --text-dim: #6b7280;
+            --accent-blue: #2563eb;
+            --accent-cyan: #0891b2;
+            --radius: 10px;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ===== Header ===== */
+        .page-header {
+            text-align: center;
+            padding: 40px 24px 24px;
+        }
+
+        .page-header h1 {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 6px;
+        }
+
+        .page-header .subtitle {
+            color: var(--text-dim);
+            font-size: 0.95em;
+        }
+
+        /* ===== Legend ===== */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 0 24px 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75em;
+            color: var(--text-dim);
+            padding: 3px 10px;
+            background: var(--surface2);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .legend-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ===== Container ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* ===== Statement Card ===== */
+        .statement-card {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .statement-card-header {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface2);
+            border-bottom: 1.5px solid var(--border);
+        }
+
+        .statement-card-header .icon {
+            font-size: 1.4em;
+        }
+
+        .statement-card-header h2 {
+            font-size: 1.15em;
+            font-weight: 700;
+        }
+
+        .statement-card-header .en {
+            font-size: 0.8em;
+            color: var(--text-dim);
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        /* ===== Table ===== */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .items-table thead th {
+            padding: 10px 16px;
+            font-size: 0.78em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            background: var(--surface2);
+            border-bottom: 1.5px solid var(--border);
+            text-align: left;
+        }
+
+        .items-table thead th:first-child {
+            width: 28%;
+        }
+
+        .items-table thead th:nth-child(2) {
+            width: 72%;
+        }
+
+        /* Section Header Row */
+        .items-table tr.section-row td {
+            padding: 12px 16px 6px;
+            font-weight: 700;
+            font-size: 0.85em;
+            color: var(--accent-blue);
+            background: #f0f4ff;
+            border-bottom: 1px solid var(--border);
+            letter-spacing: 0.5px;
+        }
+
+        /* Item Row */
+        .items-table tr.item-row td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f1f3;
+            vertical-align: top;
+            font-size: 0.88em;
+        }
+
+        .items-table tr.item-row:hover {
+            background: #fafbff;
+        }
+
+        /* Item name */
+        .item-en {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .item-cn {
+            font-size: 0.82em;
+            color: var(--text-dim);
+        }
+
+        /* Formula cell */
+        .formula {
+            font-family: 'Inter', monospace;
+            font-size: 0.87em;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+
+        .formula .var {
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .formula .op {
+            color: #9333ea;
+            font-weight: 700;
+        }
+
+        .formula .note {
+            font-size: 0.82em;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        .formula .highlight {
+            background: #fef3c7;
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .formula .sub {
+            display: block;
+            padding-left: 16px;
+            color: #475569;
+        }
+
+        /* Knowledge point number marker */
+        .kp-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background: #2563eb;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.72em;
+            font-weight: 700;
+            margin-left: 2px;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        /* Expanded knowledge point area */
+        .kp-expand {
+            margin-top: 12px;
+            border-top: 1px solid #e2e5ea;
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .kp-item {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .kp-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 0.85em;
+            color: #1d4ed8;
+            white-space: nowrap;
+        }
+
+        .kp-detail {
+            font-size: 0.85em;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .kp-detail ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .kp-detail ul li {
+            padding: 1px 0;
+        }
+
+        .kp-detail ul li::before {
+            content: '· ';
+            color: #9ca3af;
+        }
+
+        /* Journal entry highlight */
+        .jnl {
+            color: #c0392b;
+            font-weight: 700;
+        }
+
+        .kp-process {
+            margin-top: 4px;
+            padding: 6px 10px;
+            background: #fefce8;
+            border-left: 3px solid #fbbf24;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.82em;
+            color: #78350f;
+        }
+
+        /* Single-column stacked variant */
+        .kp-item-block {
+            display: block;
+        }
+
+        .kp-item-block .kp-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        /* Chapter badge */
+        .ch-badge {
+            display: inline-block;
+            font-size: 0.73em;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 12px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Chapter badge sits below item name */
+        .ch-badges {
+            margin-top: 6px;
+        }
+
+        /* SOPL cross-reference tag */
+        .sopl-link {
+            display: inline-block;
+            background: #fff0f0;
+            color: #c0392b;
+            border: 1px solid #f5c6c6;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+            padding: 1px 6px;
+            margin-left: 6px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        /* Badge colors */
+
+        .ch6 {
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+        }
+
+        .ch7 {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .ch8 {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .ch9 {
+            background: #f5f3ff;
+            color: #7c3aed;
+            border: 1px solid #ddd6fe;
+        }
+
+        .ch10 {
+            background: #ecfeff;
+            color: #0e7490;
+            border: 1px solid #a5f3fc;
+        }
+
+        .ch11 {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .ch12 {
+            background: #fdf2f8;
+            color: #be185d;
+            border: 1px solid #fbcfe8;
+        }
+
+        .ch13 {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .ch14 {
+            background: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+
+        .ch15 {
+            background: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+        }
+
+        /* ===== Misc ===== */
+        .footnote {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.78em;
+            color: var(--text-dim);
+        }
+
+        .process-note {
+            font-size: 0.8em;
+            color: var(--text-dim);
+            padding: 8px 16px;
+            border-top: 1px dashed var(--border);
+            background: #fefce8;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 1.4em;
+            }
+
+            .items-table thead th:first-child {
+                width: 35%;
+            }
+
+            .items-table thead th:nth-child(2) {
+                width: 50%;
+            }
+
+            .items-table thead th:nth-child(3) {
+                width: 15%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-header">
+        <h1>📊 ACCA FA 复习知识地图</h1>
+        <div class="subtitle">Ch.6 – Ch.15 · 以报表项目公式为主线的知识点归类</div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+
+    <div class="container">
+
+        <!-- ==================== SOFP ==================== -->
+        <div class="statement-card">
+            <div class="statement-card-header">
+                <span class="icon">📋</span>
+                <div>
+                    <h2>资产负债表 SOFP</h2>
+                    <div class="en">Statement of Financial Position</div>
+                </div>
+            </div>
+
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th>报表项目</th>
+                        <th>核心公式 / 计算逻辑</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <!-- ===== Non-Current Assets ===== -->
+                    <tr class="section-row">
+                        <td colspan="2">NON-CURRENT ASSETS 非流动资产</td>
+                    </tr>
+
+                    <tr class="item-row">
+                        <td>
+                            <div class="item-en">Property, Plant &amp; Equipment</div>
+                            <div class="item-cn">不动产、厂房与设备</div>
+                            <div class="ch-badges"><span class="ch-badge ch8">Ch.8</span></div>
+                        </td>
+                        <td class="formula">
+                            <span class="var">Closing NBV</span>
+                            = <span class="var">Opening NBV</span>
+                            <span class="op">+</span> <span class="kp-num">①</span> Additions
+                            <span class="op">+</span> <span class="kp-num">④</span> Revaluation Surplus
+                            <span class="op">−</span> <span class="kp-num">②</span> Depreciation
+                            <span class="op">−</span> <span class="kp-num">③</span> Disposal NBV
+
+                            <div class="kp-expand">
+                                <div class="kp-item kp-item-block">
+                                    <span class="kp-label"><span class="kp-num">①</span> Additions — 初始计量</span>
+                                    <div class="kp-detail">
+                                        <ul>
+                                            <li>判断：购买/替换/改善 → 资本化入 SOFP；日常修理/维护/保养 → 费用化入损益</li>
+                                            <li>成本 = 购置成本 + 直接可归属成本</li>
+                                            <li>✅ 购置成本：购买价款（不含商业折扣）、进口关税和不可抵扣的销售税</li>
+                                            <li>✅ 直接可归属成本：场地准备、初始运输和装卸、安装和组装、专业费用、测试成本、建造或购置过程中的员工成本</li>
+                                            <li>✅ 预计的拆卸/移除/恢复成本（确认为预计负债，同时计入资产成本）</li>
+                                            <li>❌ 不含：保修费用、维修成本、员工培训成本、操作员的工资 → 发生时费用化计入损益</li>
+                                            <li><span class="jnl">分录：Dr Property, plant and equipment &nbsp;/&nbsp; Cr
+                                                    Bank / Trade payables</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="kp-item">
+                                    <span class="kp-label"><span class="kp-num">②</span> Depreciation — 折旧</span>
+                                    <div class="kp-detail">
+                                        <ul>
+                                            <li>直线法：年折旧额 = (成本 − 残值) ÷ 预计使用寿命</li>
+                                            <li>余额递减法：年折旧额 = 折旧率 × 期初账面价值（不考虑残值）</li>
+                                            <li><span class="jnl">分录：Dr Depreciation expense &nbsp;/&nbsp; Cr
+                                                    Accumulated depreciation（备抵科目）
+                                                </span></li>
+                                            <li>政策：①按月计提折旧；或②购置当年全额计提、处置当年不计提（看题目政策）</li>
+                                            <li>估计变更（残值/使用年限/折旧方法）→ 未来适用法：将变更当日的账面价值作为新成本去计算折旧</li>
+                                        </ul>
+                                        <div class="kp-process" style="margin-top:6px">📄 利润表联动：本期计提的折旧额全额进入 SOPL 的
+                                            <strong>Depreciation expense</strong>（经营费用）
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="kp-item">
+                                    <span class="kp-label"><span class="kp-num">③</span> Disposal — 处置</span>
+                                    <div class="kp-detail">
+                                        <ul>
+                                            <li>P/L on disposal = Proceeds − NBV at disposal date</li>
+                                            <li>Proceeds &gt; NBV → Profit on disposal（进 P/L 收入）；Proceeds &lt; NBV →
+                                                Loss（进 P/L 费用）</li>
+                                            <li>以旧换新（Part exchange）：抵扣额 = 新资产成本 − 现金支付；该抵扣额即为旧资产处置收入</li>
+                                            <li><span class="jnl">分录：Dr Disposal (Cost) / Cr NCA；Dr Acc Dep / Cr
+                                                    Disposal；Dr Bank / Cr
+                                                    Disposal；差额 → P/L</span></li>
+                                        </ul>
+                                        <div class="kp-process" style="margin-top:6px">📄 利润表联动：处置损益（Profit/Loss on
+                                            disposal）进入 SOPL，通常列于 <strong>Other income</strong>（利得）或 <strong>Other
+                                                expenses</strong>（损失）</div>
+                                    </div>
+                                </div>
+                                <div class="kp-item">
+                                    <span class="kp-label"><span class="kp-num">④</span> Revaluation — 重估</span>
+                                    <div class="kp-detail">
+                                        <ul>
+                                            <li>重估增值 → 贷记重估盈余（计入其他综合收益 OCI），不过利润表</li>
+                                            <li><span class="jnl">分录（土地）：Dr Land / Cr Revaluation surplus</span></li>
+                                            <li><span class="jnl">分录（建筑物-消除法）：Dr Building（增值额）+ Dr Accumulated
+                                                    depreciation（冲销清零）/ Cr Revaluation surplus</span></li>
+                                            <li>重估后折旧：以重估价值 ÷ 剩余使用年限重新计算；超出部分从重估盈余转入留存收益（Dr Revaluation surplus / Cr
+                                                Retained earnings）
+                                            </li>
+                                            <li>重估后处置：剩余重估盈余余额全部转入留存收益（Dr Revaluation surplus / Cr Retained earnings）
+                                            </li>
+                                        </ul>
+                                        <div class="kp-process" style="margin-top:6px">📄 利润表联动：重估增值进其他综合收益 OCI（不影响
+                                            利润表）；</div>
+                                    </div>
+                                </div>
+
+                            </div </td>
+                    </tr>
+
+
+                    <tr class="item-row">
+                        <td>
+                            <div class="item-en">Intangible Assets</div>
+                            <div class="item-cn">无形资产</div>
+                            <div class="ch-badges"><span class="ch-badge ch9">Ch.9</span></div>
+                        </td>
+                        <td class="formula">
+                            <span class="var">Closing NBV</span>
+                            = <span class="var">Opening NBV</span>
+                            <span class="op">+</span> <span class="kp-num">①</span> Purchased intangibles
+                            <span class="op">+</span> <span class="kp-num">②</span> Capitalised Dev costs
+                            <span class="op">−</span> <span class="kp-num">③</span> Amortization
+
+                            <div class="kp-expand">
+                                <div class="kp-item kp-item-block">
+                                    <span class="kp-label"><span class="kp-num">①</span> Purchased intangibles —
+                                        初始计量</span>
+                                    <div class="kp-detail">
+                                        <ul>
+                                            <li>判断：符合无形特征（可辨认、非货币性、无实物形态）且满足确认条件 → 资本化入 SOFP</li>
+                                            <li>成本 = 购买价格 + 直接可归属成本</li>
+                                            <li>✅ 含：专业费用、员工成本、测试成本</li>
+                                            <li>❌ 不含：广告与促销支出、新地点/新类型客户的业务设立费、员工培训费用、行政和一般间接费用</li>
+                                            <li>📌 自创商誉（内部产生）→ 无法可靠计量，不进行资本化</li>
+                                            <li>📌 外购商誉（购买价格超出被购买方净资产的差额）→ 资本化为无形非流动资产</li>
+                                            <li><span class="jnl">分录：Dr Intangible assets &nbsp;/&nbsp; Cr Bank or
+                                                    Payables</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="kp-item">
+                                    <span class="kp-label"><span class="kp-num">②</span> Capitalised Dev costs —
+                                        开发成本资本化</span>
+                                    <div class="kp-detail">
+                                        <ul>
+                                            <li>判断：研究阶段 → 发生时永远费用化计入损益；开发阶段 → 若<strong>同时满足</strong>全部资本化条件则必须资本化计入
+                                                SOFP，否则同样费用化</li>
+                                            <li>资本化条件
+                                                (PIRATE)：很可能带来未来经济利益(<strong>P</strong>)、有完成并使用或出售的意图(<strong>I</strong>)、具备所需资源(<strong>R</strong>)、有使用或出售的能力(<strong>A</strong>)、技术可行性(<strong>T</strong>)、能够可靠计量支出(<strong>E</strong>)
+                                            </li>
+                                            <li>✅ 资本化成本包括：材料和服务成本、员工福利成本、注册费用、相关专利/许可证的摊销</li>
+                                            <li><span class="jnl">分录：Dr Intangible assets (Dev costs) &nbsp;/&nbsp; Cr
+                                                    Bank/Payables/Acc Amortization</span></li>
+                                        </ul>
+                                        <div class="kp-process" style="margin-top:6px">📄 利润表联动：费用化的研究支出及不符合资本化条件的开发支出 →
+                                            计入利润表费用</div>
+                                    </div>
+                                </div>
+                                <div class="kp-item">
+                                    <span class="kp-label"><span class="kp-num">③</span> Amortization — 摊销与后续计量</span>
+                                    <div class="kp-detail">
+                                        <ul>
+                                            <li>有限使用寿命：在使用寿命内系统分摊，反映经济利益的消耗模式；如模式不明确则采用直线法（年摊销额 = (成本 − 残值) ÷ 使用寿命）</li>
+                                            <li>无限使用寿命：不进行摊销，但每年必须进行减值复核</li>
+                                            <li><span class="jnl">分录：Dr Amortization expense &nbsp;/&nbsp; Cr
+                                                    Accumulated amortization</span></li>
+                                        </ul>
+                                        <div class="kp-process" style="margin-top:6px">📄 利润表联动：本期计提的摊销额全额进入 SOPL 的
+                                            <strong>Amortization expense</strong>（经营费用）
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- ===== Current Assets ===== -->
+                    <tr class="section-row">
+                        <td colspan="2">CURRENT ASSETS 流动资产</td>
+                    </tr>
+
+                    <tr class="item-row">
+                        <td>
+                            <div class="item-en">Inventories</div>
+                            <div class="item-cn">存货</div>
+                            <div class="ch-badges"><span class="ch-badge ch7">Ch.7</span><span class="ch-badge ch18"
+                                    style="background:#fce7f3; color:#db2777; border-color:#fbcfe8;">Ch.18</span></div>
+                        </td>
+                        <td class="formula">
+                            <span class="kp-num">③</span> <span class="var">Cost of Sales</span>
+                            = <span class="var">Opening Inv</span>
+                            <span class="op">+</span> <span class="kp-num">①</span> Purchases (Cost)
+                            <span class="op">−</span> <span class="kp-num">②</span> Closing Inv (NRV)
+        </div>
+
+        <div class="kp-expand">
+            <div class="kp-item kp-item-block">
+                <span class="kp-label"><span class="kp-num">①</span> Purchases (Cost) — 初始计量</span>
+                <div class="kp-detail">
+                    <ul>
+                        <li>判断：在日常经营中持有以备出售的产成品、在产品、原材料 → 计入 SOFP 存货</li>
+                        <li>存货成本 = 采购成本 + 加工成本 + 其他成本</li>
+                        <li>✅ 采购成本：采购价格（扣除商业折扣）、进口关税和其他税费、进货运费</li>
+                        <li>✅ 加工成本：直接材料和直接人工、固定和可变生产间接费用（主管工资、工厂折旧、在制品中间过程存储成本）</li>
+                        <li>✅ 其他成本：将存货运至当前地点和状态的成本</li>
+                        <li>❌ 不含：产成品的产后存储成本、出货运费、行政间接费用 → 费用化计入损益</li>
+                        <li><span class="jnl">分录（日常采购）：Dr Purchases (SPL) &nbsp;/&nbsp; Cr Cash or
+                                Payables (SOFP)</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="kp-item">
+                <span class="kp-label"><span class="kp-num">②</span> Closing Inv (NRV) —
+                    期末计价与减值</span>
+                <div class="kp-detail">
+                    <ul>
+                        <li>出库流转假设：<strong>FIFO（先进先出）</strong>→ 通胀时期末存货按照最新高价计价，从而低估 COGS
+                            并高估利润；<strong>AVCO（加权平均）</strong>→ 移动或定期平均</li>
+                        <li>期末计价规则：必须在报告日逐项评估，按 <strong>Lower of Cost and NRV（成本与可变现净值孰低）</strong>
+                            计量</li>
+                        <li>NRV = Estimated selling price(预计售价) − Estimated costs of
+                            completion(完工成本) − Estimated selling costs(预计销售费用)</li>
+                        <li>减值处理：若 NRV &lt; Cost，减记存货价值至 NRV 确认损失（若 NRV &gt; Cost，则保留原 Cost 不作向上重估）
+                        </li>
+                        <li><span class="jnl">分录（计提减值）：Dr Inventory write-down (SPL / COGS)
+                                &nbsp;/&nbsp; Cr Inventory (SOFP)</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="kp-item">
+                <span class="kp-label"><span class="kp-num">③</span> Cost of sales — 期末结转处理</span>
+                <div class="kp-detail">
+                    <ul>
+                        <li>定期盘存制(Periodic)下，期末通过实地盘点获取 Closing Inv，随后利用公式倒推当期 COGS 月/年度销售成本。</li>
+                        <li><span class="jnl">分录（转出期初）：Dr Cost of sales &nbsp;/&nbsp; Cr Inventory
+                                (SOFP)</span></li>
+                        <li><span class="jnl">分录（结转采购）：Dr Cost of sales &nbsp;/&nbsp; Cr
+                                Purchases</span></li>
+                        <li><span class="jnl">分录（确认期末）：Dr Inventory (SOFP) &nbsp;/&nbsp; Cr Cost of
+                                sales</span></li>
+                    </ul>
+                    <!-- No P/L Note here because it's technically in SPL anyway, but we add a summary -->
+                    <div class="kp-process" style="margin-top:6px">📄 利润表联动：倒推算出的 <strong>Cost of
+                            Sales</strong> 与存货跌价损失(write-down)均进入 SOPL；年末真实库存留在 SOFP</div>
+                </div>
+            </div>
+
+            <div class="kp-item kp-item-block">
+                <span class="kp-label"><span class="kp-num">④</span> Inventory Loss — 存货毁损或被盗的推导与处理</span>
+                <div class="kp-detail">
+                    <ul>
+                        <li><span
+                                class="highlight">推导核心逻辑：</span>当发生了火灾、被盗导致存货无法盘点时，利用题目给出的毛利率（Margin）或加成率（Markup）反推损失数字。
+                        </li>
+                        <li><span class="kp-num">Step 1</span> <strong>计算正常/实际 COGS (Actual
+                                COGS)：</strong>使用毛利率公式倒推：<br /><span style="margin-left:5px">= Sales × (1 - Margin%) _或_
+                                Sales ÷ (1 + Markup%)</span></li>
+                        <li><span class="kp-num">Step 2</span> <strong>计算推导的 COGS (Derived
+                                COGS)：</strong>根据现有记录和实际留存存货强行计算：<br /><span style="margin-left:5px">= Opening inventory
+                                + Purchases - Actual closing inventory (实际期末存货)</span></li>
+                        <li><span class="kp-num">Step 3</span> <strong>差额即为损失额 (Difference)：</strong><br /><span
+                                style="margin-left:5px">Inventory lost (毁损/被盗商品成本) = Derived COGS - Actual COGS</span>
+                        </li>
+                        <li style="margin-top:8px;"><strong>账务处理 (未投保 if not insured)：</strong>损失直接计费入损益表。<span
+                                class="jnl" style="margin-left:5px">Dr Expenses (Loss on inv) &nbsp;/&nbsp; Cr Cost of
+                                Sales</span></li>
+                        <li><strong>账务处理 (已投保 if insured)：</strong>确认理赔资产，不进当期费用。<span class="jnl"
+                                style="margin-left:5px">Dr Insurance claim receivable (当前资产) &nbsp;/&nbsp; Cr Cost of
+                                Sales</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Trade Receivables (net)</div>
+                <div class="item-cn">应收账款（净额）</div>
+                <div class="ch-badges"><span class="ch-badge ch6">Ch.6</span> <span class="ch-badge ch11">Ch.11</span>
+                    <span class="ch-badge ch15">Ch.15</span>
+                </div>
+            </td>
+            <td class="formula">
+                <span class="var">Closing TR</span>
+                = <span class="var">Opening TR</span>
+                <span class="op">+</span> <span class="var">Credit Sales</span>
+                <span class="op">+</span> <span class="var">Cash refunds</span>
+                <span class="op">+</span> <span class="var">Dishonoured cheques</span>
+                <span class="op">+</span> <span class="var">Interest charged</span>
+                <span class="op">−</span> <span class="var">Cash received</span>
+                <span class="op">−</span> <span class="kp-num">①</span> <span class="var">Write-offs</span>
+                <span class="op">−</span> <span class="var">Returns</span>
+                <span class="op">−</span> <span class="kp-num">③</span> <span class="var">Discounts
+                    allowed</span>
+                <span class="op">−</span> <span class="var">Contra</span>
+                <br>报表列示：<span class="var">Net TR</span> = <span class="var">Gross TR</span> <span class="op">−</span>
+                <span class="kp-num">②</span> <span class="var">Allowance</span>
+
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label"><span class="kp-num">①</span> Write-offs —
+                            坏账核销（两种收回方法）</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li><span class="jnl">核销分录：Dr Irrecoverable debts expense &nbsp;/&nbsp; Cr
+                                        Trade Receivables</span></li>
+                                <li>坏账收回方法一（直接法）：<span class="jnl">Dr Bank &nbsp;/&nbsp; Cr Irrecoverable
+                                        debts expense</span></li>
+                                <li>坏账收回方法二（恢复法）：先 <span class="jnl">Dr Trade Receivables / Cr Irrecoverable
+                                        debts expense</span>，再 <span class="jnl">Dr Bank / Cr Trade
+                                        Receivables</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="kp-item">
+                        <span class="kp-label"><span class="kp-num">②</span> Allowance — 坏账准备（三步调整法）</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li>备抵类型：特定备抵（Specific）+ 一般备抵（General = 剩余应收 × %）</li>
+                                <li>Step 1：计算期末备抵 = 特定备抵 + (应收余额 − 已核销 − 特定备抵) × %，在 SOFP 内展示期末备抵总额</li>
+                                <li>Step 2：将期末备抵与备抵账户期初余额对比，得出变动额</li>
+                                <li>Step 3：备抵增加 → Dr Irrecoverable debts expense / Cr Allowance for
+                                    receivables；备抵减少 → Dr Allowance for receivables / Cr Irrecoverable debts
+                                    expense</li>
+                                <li>📌 SOFP：应收账款以净值列示（总额 − 备抵）→ 备抵存在会减少流动资产总额</li>
+                            </ul>
+                            <div class="kp-process" style="margin-top:6px">📄 利润表联动：备抵增加→费用↑；备抵减少→费用↓（利润增加）→
+                                均进入 SOPL 的 <strong>Irrecoverable debts expense</strong></div>
+                        </div>
+                    </div>
+                    <div class="kp-item">
+                        <span class="kp-label"><span class="kp-num">③</span> Discounts allowed —
+                            现金折扣（供应商角度，两种情形）</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li>情形A（预计客户接受折扣）：初始 Dr Receivable $5,880 / Cr Sales $5,880；提前付款： Dr Bank
+                                    $5,880 / Cr Receivable $5,880；未提前付： Dr Bank $6,000 / Cr Receivable
+                                    $5,880 + Cr Sales $120</li>
+                                <li>情形B（预计客户不接受折扣）：初始 Dr Receivable $6,000 / Cr Sales $6,000；提前付款： Dr Bank
+                                    $5,880 + Dr Sales $120 / Cr Receivable $6,000；未提前付： Dr Bank $6,000 / Cr
+                                    Receivable $6,000</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Prepayments</div>
+                <div class="item-cn">预付款项</div>
+                <div class="ch-badges"><span class="ch-badge ch10">Ch.10</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Prepayment</span> = 本期已付但<span class="highlight">尚未消耗</span>的费用（属下期费用）
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label">期末调整与联动 (Year-end Adjustment)</span>
+                        <div class="kp-detail">
+                            <p style="margin-bottom: 5px;">期末调账分录：Dr <span class="var">Prepaid expense</span> (asset) /
+                                Cr <span class="var">Expense</span></p>
+                            <div class="kp-process" style="margin-top:6px">📄 利润表联动：期末预付增加 → 本期费用↓ ；期初预付转回 → 本期费用↑</div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Accrued Income</div>
+                <div class="item-cn">应计收入</div>
+                <div class="ch-badges"><span class="ch-badge ch10">Ch.10</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Accrued Income</span> = 已赚取但<span class="highlight">尚未收到</span>现金的收入
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label">期末调整与联动 (Year-end Adjustment)</span>
+                        <div class="kp-detail">
+                            <p style="margin-bottom: 5px;">期末调账分录：Dr <span class="var">Accrued income</span> (asset) /
+                                Cr <span class="var">Revenue</span></p>
+                            <div class="kp-process" style="margin-top:6px">📄 利润表联动：期末应计增加 → 本期收入↑ ；期初应计转回 → 本期收入↓</div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Cash & Cash Equivalents</div>
+                <div class="item-cn">现金及现金结余</div>
+                <div class="ch-badges"><span class="ch-badge ch14">Ch.14</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Adjusted Cash Book</span>
+                = <span class="var">Unadjusted balance</span>
+                <span class="op">±</span> <span class="var">日记账内调项 (G/L)</span>
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label"><span class="kp-num">①</span> Petty Cash Imprest System — 定额备用金制度</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li><strong>核心原则：</strong>期末时，报销<span
+                                        class="highlight">已发生的真实支出确切金额</span>，以恢复并维持固定的备用金余额 (Fixed float)。</li>
+                                <li><strong>公式：</strong>Float = Cash in box (盒内现金) + Sum of vouchers (凭证总和)</li>
+                                <li>若备用金报销分录的入账金额两边不对等，会导致试算平衡表 (Trial Balance) 不平。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label"><span class="kp-num">②</span> Bank Reconciliation — 银行双向对账表</span>
+                        <div class="kp-detail">
+                            <table class="items-table" style="margin-top:8px; border:1px solid #e2e5ea;">
+                                <thead>
+                                    <tr style="background:#f0f4ff;">
+                                        <th style="width:15%; border-right:1px solid #e2e5ea;">调整原因</th>
+                                        <th style="width:42%; border-right:1px solid #e2e5ea;">Update Bank Account
+                                            G/L<br /><span
+                                                style="font-size:0.9em;color:#6b7280;text-transform:none;letter-spacing:0">(调整公司日记账)</span>
+                                        </th>
+                                        <th style="width:43%;">Bank Statement Reconciliation<br /><span
+                                                style="font-size:0.9em;color:#6b7280;text-transform:none;letter-spacing:0">(银行对账单外调)</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom:1px solid #e2e5ea;">
+                                        <td style="font-weight:600; border-right:1px solid #e2e5ea; padding:10px 16px;">
+                                            Errors<br /><span
+                                                style="font-size:0.8em;font-weight:400;color:var(--text-dim)">错误更正</span>
+                                        </td>
+                                        <td style="border-right:1px solid #e2e5ea; padding:10px 16px;"><span class="op"
+                                                style="color:#2563eb;font-weight:700">±</span> Correct Company
+                                            Error<br /><span
+                                                style="color:var(--text-dim);font-size:0.9em;">(更正公司自身的记账错误)</span></td>
+                                        <td style="padding:10px 16px;"><span class="op"
+                                                style="color:#2563eb;font-weight:700">±</span> Correct Bank
+                                            Error<br /><span
+                                                style="color:var(--text-dim);font-size:0.9em;">(更正银行的各种划扣错误)</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid #e2e5ea;">
+                                        <td style="font-weight:600; border-right:1px solid #e2e5ea; padding:10px 16px;">
+                                            Unrecorded<br /><span
+                                                style="font-size:0.8em;font-weight:400;color:var(--text-dim)">银行已记<br />公司未记</span>
+                                        </td>
+                                        <td style="border-right:1px solid #e2e5ea; padding:10px 16px;">
+                                            <ul style="margin:0; padding-left:14px; font-size:0.95em;">
+                                                <li style="margin-bottom:4px"><span class="op"
+                                                        style="color:#2563eb;font-weight:700">+</span> Credit Transfer,
+                                                    Bank Interest on Deposit</li>
+                                                <li style="margin-bottom:4px"><span class="op"
+                                                        style="color:#d32f2f;font-weight:700">−</span> Direct Debit,
+                                                    Standing Order</li>
+                                                <li style="margin-bottom:4px"><span class="op"
+                                                        style="color:#d32f2f;font-weight:700">−</span> Bank Charges,
+                                                    Bank Interest on Overdraft <span
+                                                        style="font-size:0.9em;color:var(--text-dim)">(透支利息)</span></li>
+                                                <li><span class="op" style="color:#d32f2f;font-weight:700">−</span>
+                                                    Dishonoured Cheque</li>
+                                            </ul>
+                                        </td>
+                                        <td style="text-align:center; color:var(--text-dim); padding:10px 16px;">No
+                                            Adjustment<br /><span style="font-size:0.9em">(不调整)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight:600; border-right:1px solid #e2e5ea; padding:10px 16px;">
+                                            Timing<br /><span
+                                                style="font-size:0.8em;font-weight:400;color:var(--text-dim)">时间性差异<br />公司已记<br />银行未记</span>
+                                        </td>
+                                        <td
+                                            style="text-align:center; color:var(--text-dim); border-right:1px solid #e2e5ea; padding:10px 16px;">
+                                            No Adjustment<br /><span style="font-size:0.9em">(不调整)</span></td>
+                                        <td style="padding:10px 16px;">
+                                            <ul style="margin:0; padding-left:14px; font-size:0.95em;">
+                                                <li style="margin-bottom:4px"><span class="op"
+                                                        style="color:#2563eb;font-weight:700">+</span> Deposits in
+                                                    Transit / Uncleared Lodgements</li>
+                                                <li style="margin-bottom:4px"><span class="op"
+                                                        style="color:#d32f2f;font-weight:700">−</span> Unpresented
+                                                    Cheques <span
+                                                        style="font-size:0.9em;color:var(--text-dim)">(开出未兑现支票)</span>
+                                                </li>
+                                                <li><span class="op" style="color:#2563eb;font-weight:700">+</span>
+                                                    Unpresented Cheques Paid In <span
+                                                        style="font-size:0.9em;color:var(--text-dim)">(收到未兑现支票)</span>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="kp-process" style="margin-top:12px; background:#fff7ed; border-color:#fed7aa;">
+                                <strong>❗ 特别备注：对账单的镜像视角 (Mirror Image)</strong><br />
+                                公司与银行是典型的债务债权关系。银行寄来的对账单，完全是以“银行”为本位来制作的：<br />
+                                <ul style="margin-top:6px; margin-bottom:0; padding-left:18px;">
+                                    <li><span class="highlight">对账单写 Debit
+                                            (借方)</span>：在银行看来是存款的减少，<strong>但对于我们企业来说，就是现金变少了（相当于日记账的 Credit / 或是透支
+                                            Overdrawn）</strong>。</li>
+                                    <li><span class="highlight">对账单写 Credit
+                                            (贷方)</span>：在银行看来是欠客户的负债增加，<strong>但对于我们企业来说，就是我们存放在银行的钱变多了（属于正常的资产结余）</strong>。
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <!-- ===== Equity ===== -->
+        <tr class="section-row">
+            <td colspan="2">EQUITY 权益</td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Share Capital (SC)</div>
+                <div class="item-cn">股本</div>
+                <div class="ch-badges"><span class="ch-badge ch13">Ch.13</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Share Capital</span> 的增加 = 发行数量 <span class="op">×</span> <span class="var">Nominal
+                    value</span> (面值)
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label">股票发行 (Issue of Shares)</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li><b>正常股票发行 (现金发行)</b>：公司向投资者出售新股以换取现金。分录：<br><span class="jnl">Dr Bank (收到的现金 = 发行数量
+                                        × 发行价)<br>Cr Share Capital (增加的股本 = 发行数量 × 面值)<br>Cr Share Premium
+                                        (差额，如果有的话)</span></li>
+                                <li><b>Rights Issue (配股)</b>：Issue of shares to existing shareholders. To raise new
+                                    cash.<br><span class="jnl">Dr Bank / Cr Share Capital / Cr Share Premium</span></li>
+                                <li><b>Bonus Issue (红股)</b>：Issue of shares to existing shareholders. To capitalise
+                                    reserves (no cash).<br><span class="jnl">Dr Share Premium / Dr Retained Earnings
+                                        (若Share Premium不足) / Cr Share Capital</span></li>
+                                <li><span class="highlight">股本核心辨析：</span> <b>Authorised</b> (最高可发行总额) ≥ <b>Issued /
+                                        Allotted</b> (实际发行的总面值) ≥ <b>Called-up</b> (已要求支付) ≥ <b>Paid-up</b>
+                                    (实际收到)。持股比例仅看股数！</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Share Premium (SP)</div>
+                <div class="item-cn">股本溢价</div>
+                <div class="ch-badges"><span class="ch-badge ch13">Ch.13</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Share Premium</span> = <span class="var">Issue Price</span> <span class="op">−</span>
+                <span class="var">Nominal Value</span>
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label">储备类型辨析 (Types of Reserves)</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li><b>Capital Reserves (资本储备) 不可用于现金分红：</b><br>包含 <b>Share Premium</b> 和 <b>Revaluation
+                                        Surplus</b>。<br>Share Premium 用途十分受限，主要用于：Finance bonus share issue (红股发行)。</li>
+                                <li><b>Revenue Reserves (收入储备) 可用于现金分红：</b><br>主要是 <b>Retained Earnings</b> (Accumulated
+                                    earnings minus dividends)。</li>
+                                <li><i>注：Bonus Issue 消耗 Share Premium (Dr Share Premium)，不影响现金；Rights Issue 增加 Share
+                                        Premium。</i></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Retained Earnings</div>
+                <div class="item-cn">留存收益</div>
+                <div class="ch-badges"><span class="ch-badge ch13">Ch.13</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Closing RE</span> = <span class="var">Opening RE</span> <span class="op">+</span>
+                <span class="var">Profit for the year</span> <span class="op">−</span> <span class="var">Dividends
+                    paid</span>
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label">股息的列示与会计处理 (Dividends)</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li><span class="highlight">Proposed Dividends (提议股息)</span>：Not adjusted in accounts
+                                    (不调整账户)；Disclosed by note (附注披露)。</li>
+                                <li><span class="highlight">Dividend Declared but Not Paid (宣告但未支付)</span>：<span
+                                        class="jnl">Dr Retained Earnings / Accumulated / Retained profits<br>Cr Dividend
+                                        payables</span> (应付股利列示在流动负债中)。</li>
+                                <li><span class="highlight">Dividend Paid (支付股息)</span>：<span class="jnl">Dr Dividend
+                                        payables / Cr Bank general ledger account</span>。</li>
+                                <li><i>报表列示：支付的股息 (Dividends paid) 出现在权益变动表中，并在现金流量表中列示；但【绝对不在】利润表中列示(NOT in profit or
+                                        loss)。</i></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Revaluation Surplus</div>
+                <div class="item-cn">重估盈余</div>
+                <div class="ch-badges"><span class="ch-badge ch8">Ch.8</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Closing Revaluation Surplus</span>
+                = <span class="var">Opening</span>
+                <span class="op">+</span> <span class="var">Revaluation gain</span>
+            </td>
+        </tr>
+
+        <!-- ===== Non-Current Liabilities ===== -->
+        <tr class="section-row">
+            <td colspan="2">NON-CURRENT LIABILITIES 非流动负债</td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Debentures / Borrowings</div>
+                <div class="item-cn">债券 / 长期借款</div>
+                <div class="ch-badges"><span class="ch-badge ch13">Ch.13</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Closing Liability</span> = <span class="var">Opening Liability</span> <span
+                    class="op">+</span> <span class="var">New borrowings</span> <span class="op">−</span> <span
+                    class="var">Repayments</span>
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label">债券特征及处理 (Debentures/Debt)</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li><b>持有者身份</b>：Creditor (债权人)，有 Obligation to repay principal (偿还本金义务)，清偿顺位 Priority
+                                    over shareholders，无投票权 (Usually none)。</li>
+                                <li><b>分布回报</b>：Interest is an <b>Expense</b> (费用)，进入利润表，且 Usually guaranteed (通常保证支付)。
+                                </li>
+                                <li><b>会计分类</b>：Liability (负债)。注意：Redeemable Preference Shares (可赎回优先股) 也属于负债！</li>
+                                <li><b>发行分录</b>：<span class="jnl">Dr Bank / Cr Bonds Payable </span>(或 Non-current
+                                    liabilities)。</li>
+                                <li><b>计提分录</b>：<span class="jnl">Dr Interest Expense / Finance Cost<br>Cr Current
+                                        Liabilities (Accruals)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <!-- ===== Current Liabilities ===== -->
+        <tr class="section-row">
+            <td colspan="2">CURRENT LIABILITIES 流动负债</td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Trade Payables</div>
+                <div class="item-cn">应付账款</div>
+                <div class="ch-badges"><span class="ch-badge ch6">Ch.6</span> <span class="ch-badge ch15">Ch.15</span>
+                </div>
+            </td>
+            <td class="formula">
+                <span class="var">Closing TP</span>
+                = <span class="var">Opening TP</span>
+                <span class="op">+</span> <span class="var">Credit Purchases</span>
+                <span class="op">+</span> <span class="var">Refunds from supplier</span>
+                <span class="op">+</span> <span class="var">Interest charged</span>
+                <span class="op">−</span> <span class="var">Cash paid</span>
+                <span class="op">−</span> <span class="var">Returns</span>
+                <span class="op">−</span> <span class="var">Discounts received</span>
+                <span class="op">−</span> <span class="var">Contra</span>
+                <br>期末对账：<span class="kp-num">①</span> <span class="var">Supplier statement
+                    reconciliation</span>
+
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label"><span class="kp-num">①</span> Supplier statement
+                            reconciliation — 供应商对账单调节</span>
+                        <div class="kp-detail">
+                            <div
+                                style="background-color: #f8f9fa; padding: 12px; border-left: 4px solid #005f9e; border-radius: 4px; margin-bottom: 12px;">
+                                <strong style="color: #008cba;">调节核心原则：</strong>
+                                <ul style="margin: 5px 0 0 0; padding-left: 20px;">
+                                    <li><strong>“谁不知情调谁”</strong>（Timing
+                                        differences）：一方已记账而另一方因在途或尚未收到通知而漏记的，调节不知情的那一方。</li>
+                                    <li><strong>“谁的错误谁改”</strong>（Errors）：哪方金额记错、记反了，就调节哪方。</li>
+                                </ul>
+                            </div>
+                            <p style="font-weight: bold; margin-bottom: 5px; color: #333;">常见的 5 种差异原因
+                                (Causes of difference)：</p>
+                            <ul style="margin-top: 0; padding-left: 20px;">
+                                <li>Payments in Transit (在途付款)</li>
+                                <li>Goods/Invoices in Transit (在途货物/发票)</li>
+                                <li>Returns/Credit Notes in Transit (在途退货/贷项通知单)</li>
+                                <li>Unrecorded Discounts or Charges (未通知的折扣或费用)</li>
+                                <li>Errors (记账错误)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Accruals</div>
+                <div class="item-cn">应计费用</div>
+                <div class="ch-badges"><span class="ch-badge ch10">Ch.10</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Accrual</span> = 本期已发生但<span class="highlight">尚未付款</span>的费用（属本期费用）
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label">期末调整与联动 (Year-end Adjustment)</span>
+                        <div class="kp-detail">
+                            <p style="margin-bottom: 5px;">期末调账分录：Dr <span class="var">Expense</span> / Cr <span
+                                    class="var">Accrued expense</span> (liability)</p>
+                            <div class="kp-process" style="margin-top:6px">📄 利润表联动：期末应计增加 → 本期费用↑ ；期初应计转回 → 本期费用↓</div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Deferred Income</div>
+                <div class="item-cn">递延收入 / 预收账款</div>
+                <div class="ch-badges"><span class="ch-badge ch10">Ch.10</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Deferred Income</span> = 已收款但<span class="highlight">服务尚未提供</span>（属下期收入）
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label">期末调整与联动 (Year-end Adjustment)</span>
+                        <div class="kp-detail">
+                            <p style="margin-bottom: 5px;">期末调账分录：Dr <span class="var">Revenue</span> / Cr <span
+                                    class="var">Deferred income</span> (liability)</p>
+                            <div class="kp-process" style="margin-top:6px">📄 利润表联动：期末预收增加 → 本期收入↓ ；期初预收转回 → 本期收入↑</div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Provisions</div>
+                <div class="item-cn">预计负债</div>
+                <div class="ch-badges"><span class="ch-badge ch12">Ch.12</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Provision</span> = 时间或金额<span class="highlight">不确定</span>的负债 (IAS 37)
+
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label"><span class="kp-num">①</span> Recognition Criteria — 确认条件（需同时满足三项）</span>
+                        <div class="kp-detail">
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.95em;">
+                                <thead>
+                                    <tr>
+                                        <th
+                                            style="padding: 8px 12px; border: 1px solid #dee2e6; background-color: #0077b6; color: white; width: 30%;">
+                                            Criteria 条件</th>
+                                        <th
+                                            style="padding: 8px 12px; border: 1px solid #dee2e6; background-color: #0077b6; color: white;">
+                                            Explanation 解释</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 8px 12px; border: 1px solid #dee2e6; font-weight: bold;">1.
+                                            Present Obligation</td>
+                                        <td style="padding: 8px 12px; border: 1px solid #dee2e6;">
+                                            因过去事项产生的现时义务（法定义务或推定义务）。</td>
+                                    </tr>
+                                    <tr style="background-color: #f8f9fa;">
+                                        <td style="padding: 8px 12px; border: 1px solid #dee2e6; font-weight: bold;">2.
+                                            Probable Outflow</td>
+                                        <td style="padding: 8px 12px; border: 1px solid #dee2e6;">履行义务导致经济利益流出的可能性大于
+                                            50%。</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px 12px; border: 1px solid #dee2e6; font-weight: bold;">3.
+                                            Reliable Estimate</td>
+                                        <td style="padding: 8px 12px; border: 1px solid #dee2e6;">金额能够可靠地计量。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <ul style="margin-top: 12px;">
+                                <li><strong>计量 (Measurement)：</strong>按清偿义务所需支出的最佳估计数。
+                                    <ul style="margin-top:4px;">
+                                        <li>- <strong>One-off events：</strong>按 most likely amount 计量。</li>
+                                        <li>- <strong>Large populations：</strong>按 expected value（概率加权）计量。</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-top:6px;"><strong>账务处理 (Accounting Treatment)：</strong></li>
+                                <li style="margin-left: 10px;">- 增加：<span class="jnl">Dr Expense (SPL) &nbsp;/&nbsp; Cr
+                                        Provision (SOFP)</span></li>
+                                <li style="margin-left: 10px;">- 减少/转回：<span class="jnl">Dr Provision (SOFP)
+                                        &nbsp;/&nbsp; Cr Expense (SPL)</span></li>
+                                <li style="margin-left: 10px;">- 结算：<span class="jnl">Dr Provision (SOFP) &nbsp;/&nbsp;
+                                        Cr Cash/Bank (SOFP)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label"><span class="kp-num">②</span> Contingencies Summary — 或有事项处理原则总结表</span>
+                        <div class="kp-detail">
+                            <table
+                                style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95em; text-align: center;">
+
+
+                                <thead>
+                                    <tr>
+                                        <th
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #0077b6; color: white;width:20%;">
+                                            Type 类型</th>
+                                        <th
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #0077b6; color: white;width:20%;">
+                                            Remote (≤5%)<br>极小可能</th>
+                                        <th
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #0077b6; color: white;width:20%;">
+                                            Possible (>5%-50%)<br>有可能</th>
+                                        <th
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #0077b6; color: white;width:20%;">
+                                            Probable (>50%-95%)<br>很可能</th>
+                                        <th
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #0077b6; color: white;width:20%;">
+                                            Virtually Certain (>95%)<br>几乎确定</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; font-weight: bold; background-color: #f9f9f9; text-align: left;">
+                                            Contingent Liability<br>或有负债</td>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #f8d7da; color: #842029;">
+                                            No Action<br>不处理</td>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #fff3cd; color: #664d03; font-weight: bold;">
+                                            Disclose<br>披露</td>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #d1e7dd; color: #0f5132; font-weight: bold;">
+                                            Recognise Provision<br>确认预计负债</td>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #d1e7dd; color: #0f5132; font-weight: bold;">
+                                            Recognise Provision<br>确认预计负债</td>
+                                    </tr>
+                                    <tr>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; font-weight: bold; background-color: #f9f9f9; text-align: left;">
+                                            Contingent Asset<br>或有资产</td>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #f8d7da; color: #842029;">
+                                            No Action<br>不处理</td>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #f8d7da; color: #842029;">
+                                            No Action<br>不处理</td>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #fff3cd; color: #664d03; font-weight: bold;">
+                                            Disclose<br>披露</td>
+                                        <td
+                                            style="padding: 10px; border: 1px solid #dee2e6; background-color: #d1e7dd; color: #0f5132; font-weight: bold;">
+                                            Recognise Asset<br>确认资产</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+
+
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Tax Payable</div>
+                <div class="item-cn">应交所得税</div>
+                <div class="ch-badges"><span class="ch-badge ch13">Ch.13</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">Closing Tax Payable</span>
+                = <span class="var">Opening TP</span>
+                <span class="op">+</span> <span class="var">Tax expense</span>
+                <span class="op">−</span> <span class="var">Tax paid</span>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Sales Tax Payable (VAT)</div>
+                <div class="item-cn">应交增值税</div>
+                <div class="ch-badges"><span class="ch-badge ch6">Ch.6</span></div>
+            </td>
+            <td class="formula">
+                <span class="var">VAT Payable</span>
+                = <span class="kp-num">①</span> <span class="var">Output VAT</span>
+                <span class="op">−</span> <span class="kp-num">②</span> <span class="var">Input VAT</span>
+
+                <div class="kp-expand">
+                    <div class="kp-item kp-item-block">
+                        <span class="kp-label"><span class="kp-num">①</span> Output VAT — 已注册纳税人的分录</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li>收入和费用按不含税净额记录；应收/应付按含税总额记录</li>
+                                <li><span class="jnl">销售分录：Dr Trade Receivables（含税）&nbsp;/&nbsp; Cr
+                                        Sales（不含税）+ Cr Output tax</span></li>
+                                <li>含税价格倒推税额：含税销售额 ÷ (1+%) × %</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="kp-item">
+                        <span class="kp-label"><span class="kp-num">②</span> Input VAT — 进项税与不可抵扣情形</span>
+                        <div class="kp-detail">
+                            <ul>
+                                <li><span class="jnl">采购分录：Dr Purchases（不含税）+ Dr Input tax &nbsp;/&nbsp; Cr
+                                        Trade Payables（含税）</span></li>
+                                <li>不可抵扣情形（如商务招待）→ 税额计入资产成本或费用</li>
+                                <li>未注册纳税人：不收销项税、不能抵扣进项税；采购成本含税入账</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr class="item-row">
+            <td>
+                <div class="item-en">Bank Overdraft</div>
+                <div class="item-cn">银行透支</div>
+                <div class="ch-badges"><span class="ch-badge ch14">Ch.14</span></div>
+            </td>
+            <td class="formula">
+                <span>列示为 <span class="var">Current Liabilities</span> (流动负债)</span>
+
+    </div>
+    </div>
+    </td>
+    </tr>
+
+    </tbody>
+    </table>
+    </div>
+
+    <!-- ==================== SOPL ==================== -->
+    <div class="statement-card">
+        <div class="statement-card-header">
+            <span class="icon">📈</span>
+            <div>
+                <h2>利润表 SOPL</h2>
+                <div class="en">Statement of Profit or Loss</div>
+            </div>
+        </div>
+
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>报表项目</th>
+                    <th>核心公式 / 计算逻辑</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr class="section-row">
+                    <td colspan="2">REVENUE & COST OF SALES 收入与销售成本</td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Revenue</div>
+                        <div class="item-cn">营业收入</div>
+                        <div class="ch-badges"><span class="ch-badge ch6">Ch.6</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Revenue</span>
+                        = <span class="var">Cash sales</span>
+                        <span class="op">+</span> <span class="var">Credit sales</span>
+                        <span class="op">−</span> <span class="var">Sales returns</span>
+                        <span class="op">−</span> <span class="var">Settlement discounts</span>
+                    </td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Cost of Sales</div>
+                        <div class="item-cn">销售成本</div>
+                        <div class="ch-badges"><span class="ch-badge ch6">Ch.6</span><span
+                                class="ch-badge ch7">Ch.7</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">COS</span>
+                        = <span class="var">Opening Inv</span>
+                        <span class="op">+</span> <span class="var">Purchases</span>
+                        <span class="op">+</span> <span class="var">Carriage inwards</span>
+                        <span class="op">−</span> <span class="var">Purchase returns</span>
+                        <span class="op">−</span> <span class="var">Closing Inv</span>
+                    </td>
+                </tr>
+
+                <tr class="item-row" style="background:#fefce8;">
+                    <td>
+                        <div class="item-en">Gross Profit</div>
+                        <div class="item-cn">毛利</div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Gross profit</span>
+                        = <span class="var">Revenue</span>
+                        <span class="op">−</span> <span class="var">Cost of sales</span>
+                    </td>
+                </tr>
+
+                <tr class="section-row">
+                    <td colspan="2">OTHER INCOME 其他收入</td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Other Income (e.g., Rent received)</div>
+                        <div class="item-cn">其他收入 (如租金收入)</div>
+                        <div class="ch-badges"><span class="ch-badge ch10">Ch.10</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Income</span>
+                        = <span class="var">Cash received</span>
+                        <br><span class="op">+</span> <span class="var">Closing accrued</span> <span class="op">−</span>
+                        <span class="var">Opening accrued</span>
+                        <br><span class="op">−</span> <span class="var">Closing unearned</span> <span
+                            class="op">+</span> <span class="var">Opening unearned</span>
+                    </td>
+                </tr>
+
+                <tr class="section-row">
+                    <td colspan="2">OPERATING EXPENSES 经营费用</td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Depreciation Expense</div>
+                        <div class="item-cn">折旧费用</div>
+                        <div class="ch-badges"><span class="ch-badge ch8">Ch.8</span></div>
+                    </td>
+                    <td class="formula">
+                        直线法：<span class="var">(Cost − RV)</span> <span class="op">÷</span> <span class="var">Useful
+                            life</span>
+                        <br>余额递减法：<span class="var">NBV</span> <span class="op">×</span> <span class="var">Rate
+                            %</span>
+                    </td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Amortization Expense</div>
+                        <div class="item-cn">摊销费用</div>
+                        <div class="ch-badges"><span class="ch-badge ch9">Ch.9</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Amortization</span> = <span class="var">(Cost − RV)</span> <span
+                            class="op">÷</span> <span class="var">Useful life</span>
+                    </td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Irrecoverable Debts Expense</div>
+                        <div class="item-cn">坏账费用</div>
+                        <div class="ch-badges"><span class="ch-badge ch11">Ch.11</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Expense</span>
+                        = <span class="kp-num">①</span> <span class="var">Write-offs</span>
+                        <span class="op">+</span> <span class="kp-num">②</span> <span class="var">Δ Allowance</span>
+                        <span class="op">−</span> <span class="kp-num">③</span> <span class="var">Recoveries</span>
+
+                        <div class="kp-expand">
+                            <div class="kp-item kp-item-block">
+                                <span class="kp-label"><span class="kp-num">①</span> Write-offs — 当期确认无法收回的坏账</span>
+                                <div class="kp-detail">
+                                    <ul>
+                                        <li><strong>本质：</strong>确信无法收回的应收账款，直接视为当期的确切损失，增加坏账费用总额。</li>
+                                        <li><span class="jnl">核心分录：Dr Irrecoverable Debts Expense (损益表费用增加)
+                                                &nbsp;/&nbsp; Cr Trade Receivables (资产负债表资产减少)</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="kp-item">
+                                <span class="kp-label"><span class="kp-num">②</span> Δ Allowance — 坏账准备的期末变动净额</span>
+                                <div class="kp-detail">
+                                    <ul>
+                                        <li><strong>核心逻辑：</strong>利润表只记录 Allowance 的<strong>增减变动额
+                                                (Movement)</strong>，绝对不要把余额填进来！</li>
+                                        <li><span class="highlight">Increase in Allowance
+                                                (补提备抵)：</span>当期需要的备抵增加了，视为一项额外费用。<span class="jnl"
+                                                style="margin-left:5px">Dr Irrecoverable Debts Expense &nbsp;/&nbsp; Cr
+                                                Allowance</span></li>
+                                        <li><span class="highlight">Decrease in Allowance
+                                                (冲回备抵)：</span>当期需要的备抵减少了，冲减当期坏账费用。<span class="jnl"
+                                                style="margin-left:5px">Dr Allowance &nbsp;/&nbsp; Cr Irrecoverable
+                                                Debts Expense</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="kp-item">
+                                <span class="kp-label"><span class="kp-num">③</span> Recoveries — 前期已核销坏账本期意外收回</span>
+                                <div class="kp-detail">
+                                    <ul>
+                                        <li><strong>处理原则：</strong>作为本期坏账费用的<strong>直接减项 (或者作为一项单独的 Other
+                                                Income)</strong>。无论哪种列示，最终效果都是冲减了你整体费用结构，变相增加利润。</li>
+                                        <li><span class="jnl">简易收汇核销分录：Dr Bank (进账) &nbsp;/&nbsp; Cr Irrecoverable Debts
+                                                Expense (冲减费用)</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Profit / Loss on Disposal</div>
+                        <div class="item-cn">处置利得 / 损失</div>
+                        <div class="ch-badges"><span class="ch-badge ch8">Ch.8</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">P/L on disposal</span>
+                        = <span class="var">Proceeds</span>
+                        <span class="op">−</span> <span class="var">NBV at disposal</span>
+                    </td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">General Operating Expenses (e.g., Rent, Wages)</div>
+                        <div class="item-cn">常规经营费用 (如租金、薪酬)</div>
+                        <div class="ch-badges"><span class="ch-badge ch10">Ch.10</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Period Expense</span>
+                        = <span class="var">Cash paid</span>
+                        <br><span class="op">+</span> <span class="var">Closing accrued</span> <span class="op">−</span>
+                        <span class="var">Opening accrued</span>
+                        <br><span class="op">−</span> <span class="var">Closing prepaid</span> <span class="op">+</span>
+                        <span class="var">Opening prepaid</span>
+                    </td>
+                </tr>
+
+                <tr class="item-row" style="background:#fefce8;">
+                    <td>
+                        <div class="item-en">Operating Profit (PBIT)</div>
+                        <div class="item-cn">营业利润（息税前利润）</div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Operating profit</span>
+                        = <span class="var">Gross profit</span>
+                        <span class="op">+</span> <span class="var">Other income</span>
+                        <span class="op">−</span> <span class="var">Operating expenses</span>
+                    </td>
+                </tr>
+
+                <tr class="section-row">
+                    <td colspan="2">FINANCE COSTS & TAX 财务费用与税</td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Finance Costs</div>
+                        <div class="item-cn">财务费用（利息）</div>
+                        <div class="ch-badges"><span class="ch-badge ch13">Ch.13</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Interest expense</span>
+                        = <span class="var">Debenture face value</span>
+                        <span class="op">×</span> <span class="var">Interest rate</span>
+                    </td>
+                </tr>
+
+                <tr class="item-row">
+                    <td>
+                        <div class="item-en">Income Tax Expense</div>
+                        <div class="item-cn">所得税费用</div>
+                        <div class="ch-badges"><span class="ch-badge ch17">Ch.17</span></div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Tax expense</span>
+                        = <span class="kp-num">①</span> <span class="var">Current year estimate</span>
+                        <span class="op">+</span> <span class="kp-num">②</span> <span class="var">Under-provision (prev
+                            yr)</span>
+                        <span class="op">−</span> <span class="kp-num">③</span> <span class="var">Over-provision (prev
+                            yr)</span>
+
+                        <div class="kp-expand">
+                            <div class="kp-item kp-item-block">
+                                <span class="kp-label"><span class="kp-num">①</span> Current year estimate —
+                                    当年预估税款</span>
+                                <div class="kp-detail">
+                                    <ul>
+                                        <li><strong>定义：</strong>年末对本年度应交税金的最佳估计。</li>
+                                        <li><span class="jnl">分录：Dr Income Tax Expense &nbsp;/&nbsp; Cr Income Tax
+                                                Payable</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="kp-item">
+                                <span class="kp-label"><span class="kp-num">②</span> Under provision — 以前年度少提
+                                    (Adjustment for previous year)</span>
+                                <div class="kp-detail">
+                                    <ul>
+                                        <li><strong>规则：</strong>实际支付 > 上年预估 -> 少提了</li>
+                                        <li><span class="jnl">分录：<br />Dr Income Tax Payable (冲销负债)<br /><strong>Dr
+                                                    Income Tax Expense (补提费用)</strong><br /> &nbsp;/&nbsp; Cr Bank
+                                                (实际支付)</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="kp-item">
+                                <span class="kp-label"><span class="kp-num">③</span> Over provision — 以前年度多提 (Adjustment
+                                    for previous year)</span>
+                                <div class="kp-detail">
+                                    <ul>
+                                        <li><strong>规则：</strong>实际支付 < 上年预估 -> 多提了</li>
+                                        <li><span class="jnl">分录：<br />Dr Income Tax Payable (冲销负债)<br /> &nbsp;/&nbsp;
+                                                Cr Bank (实际支付)<br /> &nbsp;+&nbsp; <strong>Cr Income Tax Expense
+                                                    (冲减费用)</strong></span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr class="item-row" style="background:#fefce8;">
+                    <td>
+                        <div class="item-en">Profit for the Year</div>
+                        <div class="item-cn">净利润（本年利润）</div>
+                    </td>
+                    <td class="formula">
+                        <span class="var">Profit for the year</span>
+                        = <span class="var">Operating profit</span>
+                        <span class="op">−</span> <span class="var">Finance costs</span>
+                        <span class="op">−</span> <span class="var">Income tax expense</span>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+
+
+    </div>
+
+    <div class="footnote">ACCA FA · Ch.6 – Ch.15 · 报表项目 → 公式 → 知识点</div>
+
+    <script>
+        const chapters = [
+            { ch: 'Ch.6', label: 'Sales & Purchases', color: '#c2410c', cls: 'ch6' },
+            { ch: 'Ch.7', label: 'Inventory', color: '#15803d', cls: 'ch7' },
+            { ch: 'Ch.8', label: 'Tangible NCA', color: '#1d4ed8', cls: 'ch8' },
+            { ch: 'Ch.9', label: 'Intangible NCA', color: '#7c3aed', cls: 'ch9' },
+            { ch: 'Ch.10', label: 'Accruals & Prepayments', color: '#0e7490', cls: 'ch10' },
+            { ch: 'Ch.11', label: 'Irrecoverable Debts', color: '#dc2626', cls: 'ch11' },
+            { ch: 'Ch.12', label: 'Provisions', color: '#be185d', cls: 'ch12' },
+            { ch: 'Ch.13', label: 'Company Equity', color: '#b45309', cls: 'ch13' },
+            { ch: 'Ch.14', label: 'Petty Cash & Bank', color: '#059669', cls: 'ch14' },
+            { ch: 'Ch.15', label: 'Receivables & Payables', color: '#4f46e5', cls: 'ch15' },
+        ];
+        const legendEl = document.getElementById('legend');
+
+        // Create details panel dynamically
+        const detailsPanel = document.createElement('div');
+        detailsPanel.id = 'chapter-details-panel';
+        detailsPanel.style.display = 'none';
+        detailsPanel.style.margin = '0 auto 30px';
+        detailsPanel.style.maxWidth = '1200px';
+        detailsPanel.style.padding = '20px 24px';
+        detailsPanel.style.background = '#ffffff';
+        detailsPanel.style.borderRadius = '12px';
+        detailsPanel.style.border = '1.5px solid #e2e5ea';
+        detailsPanel.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025)';
+        legendEl.parentNode.insertBefore(detailsPanel, legendEl.nextSibling);
+
+        let activeTag = null;
+
+        chapters.forEach(c => {
+            const item = document.createElement('div');
+            item.className = 'legend-item';
+            item.style.cursor = 'pointer';
+            item.style.userSelect = 'none';
+            item.style.transition = 'all 0.2s ease';
+            item.innerHTML = `<span class="legend-dot" style="background:${c.color}"></span>${c.ch} ${c.label}`;
+
+            item.addEventListener('hover', () => {
+                if (activeTag !== item) item.style.backgroundColor = '#f1f5f9';
+            });
+
+            item.addEventListener('click', () => {
+                if (activeTag === item) {
+                    activeTag.style.transform = 'scale(1)';
+                    activeTag.style.boxShadow = 'none';
+                    activeTag.style.borderColor = 'var(--border)';
+                    activeTag.style.backgroundColor = 'var(--surface2)';
+                    detailsPanel.style.display = 'none';
+                    activeTag = null;
+                    return;
+                }
+
+                if (activeTag) {
+                    activeTag.style.transform = 'scale(1)';
+                    activeTag.style.boxShadow = 'none';
+                    activeTag.style.borderColor = 'var(--border)';
+                    activeTag.style.backgroundColor = 'var(--surface2)';
+                }
+
+                activeTag = item;
+                item.style.transform = 'scale(1.05)';
+                item.style.boxShadow = '0 2px 6px rgba(0,0,0,0.1)';
+                item.style.borderColor = c.color;
+                item.style.backgroundColor = '#ffffff';
+
+                const badges = document.querySelectorAll('.ch-badge.' + c.cls);
+                let sofpItems = [];
+                let soplItems = [];
+                let crossItems = [];
+
+                badges.forEach(b => {
+                    const row = b.closest('.item-row');
+                    if (row) {
+                        const enName = row.querySelector('.item-en').innerText;
+                        const cnName = row.querySelector('.item-cn').innerText;
+                        const statementCard = row.closest('.statement-card') || row.closest('.container');
+                        const cardHeader = statementCard.querySelector('h2');
+                        const cardTitle = cardHeader ? cardHeader.innerText : '';
+
+                        const itemHtml = `<div style="padding:6px 0; font-size:0.95em; border-bottom: 1px dashed #f1f5f9;">• <b>${enName}</b> <span style="color:#6b7280;font-size:0.9em;margin-left:4px;">${cnName}</span></div>`;
+
+                        if (cardTitle.includes('资产负债表')) {
+                            sofpItems.push(itemHtml);
+                        } else if (cardTitle.includes('利润表')) {
+                            soplItems.push(itemHtml);
+                        } else if (cardTitle.includes('全局考点')) {
+                            crossItems.push(itemHtml);
+                        } else {
+                            crossItems.push(itemHtml);
+                        }
+                    }
+                });
+
+                let html = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #e2e5ea;">
+                                <h3 style="color:${c.color}; font-size:1.15em; font-weight:700; margin:0;">🏷️ ${c.ch} ${c.label} 相关报表项目</h3>
+                                <span style="font-size:0.85em; color:#94a3b8; cursor:pointer;" onclick="document.getElementById('chapter-details-panel').style.display='none'; document.querySelector('.legend-item[style*=\\'scale(1.05)\\']').click();">❌ 关闭</span>
+                            </div>`;
+                html += `<div style="display:flex; flex-wrap:wrap; gap:32px;">`;
+
+                if (sofpItems.length > 0) {
+                    html += `<div style="flex:1; min-width:280px; background:#f8fafc; padding:16px; border-radius:8px;"><h4 style="color:#2563eb; margin-bottom:12px; font-size:0.95em;">📋 资产负债表 (SOFP)</h4>${sofpItems.join('')}</div>`;
+                }
+                if (soplItems.length > 0) {
+                    html += `<div style="flex:1; min-width:280px; background:#fdf4ff; padding:16px; border-radius:8px;"><h4 style="color:#9333ea; margin-bottom:12px; font-size:0.95em;">📈 利润表 (SOPL)</h4>${soplItems.join('')}</div>`;
+                }
+                if (crossItems.length > 0) {
+                    html += `<div style="flex:1; min-width:280px; background:#f0fdf4; padding:16px; border-radius:8px;"><h4 style="color:#059669; margin-bottom:12px; font-size:0.95em;">⭐ 贯穿全局考点</h4>${crossItems.join('')}</div>`;
+                }
+                if (sofpItems.length === 0 && soplItems.length === 0 && crossItems.length === 0) {
+                    html += `<div style="color:#6b7280; font-style:italic;">暂无直接对应的图表项目，该内容可能融合在计算中。</div>`;
+                }
+
+                html += `</div>`;
+                detailsPanel.innerHTML = html;
+                detailsPanel.style.display = 'block';
+            });
+
+            legendEl.appendChild(item);
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 注入折叠交互所需的专属样式
+            const style = document.createElement('style');
+            style.innerHTML = `
+            .super-section-row { cursor: pointer; background: #eef2ff !important; user-select: none; transition: background 0.2s; }
+            .super-section-row:hover { background: #e0e7ff !important; }
+            .super-section-row td { padding: 14px 16px; font-weight: 700; font-size: 1.05em; color: #1e3a8a; border-bottom: 2px solid #a5b4fc; }
+            .section-row, .item-row { cursor: pointer; user-select: none; }
+            .item-row:hover { background: #f8fafc; }
+            .toggle-icon { display: inline-block; margin-right: 8px; font-size: 0.85em; transition: transform 0.2s ease; color: #6366f1; }
+            .toggle-icon.open { transform: rotate(90deg); }
+        `;
+            document.head.appendChild(style);
+
+            // 2. 初始化知识点详情块为隐藏（层级 4）
+            document.querySelectorAll('.kp-expand').forEach(kp => { kp.style.display = 'none'; });
+
+            // 3. 动态构建树状结构与事件监听
+            const cards = document.querySelectorAll('.statement-card');
+
+            cards.forEach(card => {
+                const headerText = card.querySelector('h2').innerText;
+                const tbody = card.querySelector('tbody');
+                if (!tbody) return;
+
+                // 一键展开全部按钮
+                const headerDiv = card.querySelector('.statement-card-header');
+                if (headerDiv) {
+                    const btn = document.createElement('button');
+                    btn.innerHTML = '🔽 一键展开全表';
+                    btn.style.cssText = 'margin-left: auto; padding: 6px 14px; border: 1.5px solid #d1d5db; border-radius: 6px; background: #ffffff; cursor: pointer; color: #2563eb; font-size: 0.85em; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: all 0.2s;';
+
+                    let isExpanded = false;
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        isExpanded = !isExpanded;
+                        btn.innerHTML = isExpanded ? '🔼 一键收起全表' : '🔽 一键展开全表';
+                        btn.style.backgroundColor = isExpanded ? '#eff6ff' : '#ffffff';
+                        btn.style.borderColor = isExpanded ? '#bfdbfe' : '#d1d5db';
+
+                        const superRows = tbody.querySelectorAll('.super-section-row');
+                        superRows.forEach(sr => {
+                            sr.dataset.expanded = isExpanded ? 'true' : 'false';
+                            const icon = sr.querySelector('.toggle-icon');
+                            if (icon) icon.classList.toggle('open', isExpanded);
+                        });
+
+                        const sectionRows = tbody.querySelectorAll('.section-row');
+                        sectionRows.forEach(sr => {
+                            sr.style.display = isExpanded ? 'table-row' : 'none';
+                            sr.dataset.expanded = isExpanded ? 'true' : 'false';
+                            const icon = sr.querySelector('.toggle-icon');
+                            if (icon) icon.classList.toggle('open', isExpanded);
+                        });
+
+                        const itemRows = tbody.querySelectorAll('.item-row');
+                        itemRows.forEach(ir => {
+                            ir.style.display = isExpanded ? 'table-row' : 'none';
+                        });
+
+                        const kpExpands = tbody.querySelectorAll('.kp-expand');
+                        kpExpands.forEach(kp => {
+                            kp.style.display = isExpanded ? 'flex' : 'none';
+                        });
+                    });
+
+                    btn.addEventListener('mouseenter', () => { if (!isExpanded) btn.style.backgroundColor = '#f8fafc'; });
+                    btn.addEventListener('mouseleave', () => { if (!isExpanded) btn.style.backgroundColor = '#ffffff'; });
+
+                    headerDiv.appendChild(btn);
+                }
+
+                let rows = Array.from(tbody.querySelectorAll('tr'));
+                let currentSuperRow = null;
+                let currentSectionRow = null;
+
+                const createSuperRow = (title, id) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'super-section-row';
+                    tr.innerHTML = `<td colspan="2"><span class="toggle-icon">▶</span> ${title}</td>`;
+                    tr.dataset.expanded = 'false';
+                    tr.dataset.id = id;
+                    return tr;
+                };
+
+                if (headerText.includes('资产负债表')) {
+                    let assetsRow = createSuperRow('ASSETS 资产', 'sofp-assets');
+                    let equityRow = createSuperRow('EQUITY & LIABILITIES 权益与负债', 'sofp-eqliab');
+                    let placedAssets = false;
+                    let placedEquity = false;
+
+                    rows.forEach(row => {
+                        if (row.classList.contains('section-row')) {
+                            const text = row.innerText;
+                            if (text.includes('NON-CURRENT ASSETS') && !placedAssets) {
+                                tbody.insertBefore(assetsRow, row);
+                                placedAssets = true;
+                                currentSuperRow = assetsRow;
+                            } else if (text.includes('EQUITY') && !placedEquity) {
+                                tbody.insertBefore(equityRow, row);
+                                placedEquity = true;
+                                currentSuperRow = equityRow;
+                            }
+
+                            row.dataset.parent = currentSuperRow.dataset.id;
+                            row.dataset.id = 'sec-' + Math.random().toString(36).substr(2, 6);
+                            row.style.display = 'none';
+                            row.dataset.expanded = 'false';
+                            const td = row.querySelector('td');
+                            if (td) td.innerHTML = `<span class="toggle-icon">▶</span> ` + td.innerHTML;
+                            currentSectionRow = row;
+                        } else if (row.classList.contains('item-row')) {
+                            if (currentSectionRow) {
+                                row.dataset.parent = currentSectionRow.dataset.id;
+                            }
+                            row.style.display = 'none';
+                        }
+                    });
+
+                    [assetsRow, equityRow].forEach(sr => {
+                        sr.addEventListener('click', () => {
+                            const isOpen = sr.dataset.expanded === 'true';
+                            sr.dataset.expanded = !isOpen;
+                            sr.querySelector('.toggle-icon').classList.toggle('open', !isOpen);
+
+                            const sections = Array.from(tbody.querySelectorAll('.section-row')).filter(r => r.dataset.parent === sr.dataset.id);
+                            sections.forEach(sec => {
+                                sec.style.display = isOpen ? 'none' : 'table-row';
+                                if (isOpen) {
+                                    sec.dataset.expanded = 'false';
+                                    const icon = sec.querySelector('.toggle-icon');
+                                    if (icon) icon.classList.remove('open');
+                                    const items = Array.from(tbody.querySelectorAll('.item-row')).filter(r => r.dataset.parent === sec.dataset.id);
+                                    items.forEach(item => item.style.display = 'none');
+                                }
+                            });
+                        });
+                    });
+
+                    Array.from(tbody.querySelectorAll('.section-row')).forEach(sec => {
+                        sec.addEventListener('click', () => {
+                            const isOpen = sec.dataset.expanded === 'true';
+                            sec.dataset.expanded = !isOpen;
+                            const icon = sec.querySelector('.toggle-icon');
+                            if (icon) icon.classList.toggle('open', !isOpen);
+
+                            const items = Array.from(tbody.querySelectorAll('.item-row')).filter(r => r.dataset.parent === sec.dataset.id);
+                            items.forEach(item => {
+                                item.style.display = isOpen ? 'none' : 'table-row';
+                            });
+                        });
+                    });
+
+                } else if (headerText.includes('利润表')) {
+                    let plRow = createSuperRow('PROFIT & LOSS 利润表全景', 'sopl-main');
+                    tbody.insertBefore(plRow, tbody.firstChild);
+
+                    rows.forEach(row => {
+                        if (row.classList.contains('section-row')) {
+                            row.dataset.parent = plRow.dataset.id;
+                            row.dataset.id = 'sec-' + Math.random().toString(36).substr(2, 6);
+                            row.style.display = 'none';
+                            row.dataset.expanded = 'false';
+                            const td = row.querySelector('td');
+                            if (td) td.innerHTML = `<span class="toggle-icon">▶</span> ` + td.innerHTML;
+                            currentSectionRow = row;
+                        } else if (row.classList.contains('item-row')) {
+                            if (currentSectionRow) {
+                                row.dataset.parent = currentSectionRow.dataset.id;
+                            }
+                            row.style.display = 'none';
+                        }
+                    });
+
+                    plRow.addEventListener('click', () => {
+                        const isOpen = plRow.dataset.expanded === 'true';
+                        plRow.dataset.expanded = !isOpen;
+                        plRow.querySelector('.toggle-icon').classList.toggle('open', !isOpen);
+
+                        const sections = Array.from(tbody.querySelectorAll('.section-row')).filter(r => r.dataset.parent === plRow.dataset.id);
+                        sections.forEach(sec => {
+                            sec.style.display = isOpen ? 'none' : 'table-row';
+                            if (isOpen) {
+                                sec.dataset.expanded = 'false';
+                                const icon = sec.querySelector('.toggle-icon');
+                                if (icon) icon.classList.remove('open');
+                                const items = Array.from(tbody.querySelectorAll('.item-row')).filter(r => r.dataset.parent === sec.dataset.id);
+                                items.forEach(item => item.style.display = 'none');
+                            }
+                        });
+                    });
+
+                    Array.from(tbody.querySelectorAll('.section-row')).forEach(sec => {
+                        sec.addEventListener('click', () => {
+                            const isOpen = sec.dataset.expanded === 'true';
+                            sec.dataset.expanded = !isOpen;
+                            const icon = sec.querySelector('.toggle-icon');
+                            if (icon) icon.classList.toggle('open', !isOpen);
+
+                            const items = Array.from(tbody.querySelectorAll('.item-row')).filter(r => r.dataset.parent === sec.dataset.id);
+                            items.forEach(item => {
+                                item.style.display = isOpen ? 'none' : 'table-row';
+                            });
+                        });
+                    });
+                }
+
+                // Item row 处理第三级：点击行展开第四级的 kp-expand
+                const allItemRows = Array.from(tbody.querySelectorAll('.item-row'));
+                allItemRows.forEach(row => {
+                    row.addEventListener('click', (e) => {
+                        if (e.target.tagName.toLowerCase() === 'a') return;
+
+                        const expander = row.querySelector('.kp-expand');
+                        if (expander) {
+                            const isExp = expander.style.display === 'flex';
+                            // 只需要简单反转显示状态即可
+                            if (isExp) {
+                                expander.style.display = 'none';
+                            } else {
+                                expander.style.display = 'flex';
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
